@@ -1,0 +1,93 @@
+Una plataforma de entretenimiento digital necesita desarrollar una aplicación para gestionar su catálogo de contenidos multimedia (películas, series, podcasts y directos), así como las cuentas de sus usuarios.
+
+Importante: se deben incluir comentarios.
+
+Ejercicios:
+Hacer un módulo contenidos con las siguientes clases:
+Contenido, con los siguientes elementos:
+Atributos:
+titulo (cadena de texto)
+anyo_lanzamiento (número entero)
+duracion_minutos (número entero)
+premium (booleano)
+valoraciones (lista de números enteros)
+Métodos:
+es_novedad() que devuelva True si el contenido se lanzó en 2026 ó 2025
+calcular_puntuacion_media() que devuelva la media de las valoraciones (incluyendo decimales); si la lista está vacía devuelve 0.0
+__str__() que devuelva “[Contenido] <titulo> (<anyo_anzamiento>)”
+Pelicula, que hereda de Contenido, con los siguientes elementos:
+Atributos:
+director (cadena de texto)
+genero (cadena de texto)
+reparto (lista de cadenas de texto)
+Métodos:
+participa_actor(nombre_actor) que devuelva True si el actor indicado por parámetro está en el reparto
+__str__() que devuelva “[Pelicula] <titulo>, dirigida por <director> (<puntuación media>/10)”
+Serie, que hereda de Contenido, con los siguientes elementos:
+Atributos:
+num_temporadas (número entero)
+episodios_por_temporada (número entero)
+en_emision (booleano)
+Métodos:
+get_total_episodios() que devuelva el número total de episodios de la serie (teniendo en cuenta el número de temporadas y el número de episodios por temporada)
+__str__() que devuelva “[Serie] <titulo> - <numTemporadas> temporadas”
+Podcast, que hereda de Contenido, con los siguientes elementos:
+Atributos:
+presentador (cadena de texto)
+tematica (cadena de texto)
+num_invitados (número entero)
+Métodos:
+tiene_tertulia() que devuelva True si hay más de 2 invitados
+__str__() que devuelva “[Podcast] <titulo>, con <presentador>”
+Directo, que hereda de Contenido, con los siguientes elementos:
+Atributos:
+streamer (cadena de texto)
+espectadores_actuales (número entero)
+categoria (cadena de texto)
+Métodos:
+es_viral() que devuelva True si el número de espectadores es mayor que 10000
+__str__() que devuelva “[Directo] <titulo>, por <streamer> (<espectadores actuales> espectadores)”
+
+Hacer un módulo usuarios con las siguientes clases:
+Cuenta, con los siguientes elementos:
+Atributos:
+nombre_usuario (cadena de texto)
+contrasenya (cadena de texto)
+anyo_nacimiento (número entero)
+Métodos:
+contrasenya_segura() que devuelva True si la contraseña tiene más de 10 caracteres
+__str__() que devuelva “@<nombre_usuario>”
+Suscriptor, que hereda de Cuenta, con los siguientes elementos:
+Atributos:
+contenido_actual (de tipo Contenido, representa el contenido que está viendo actualmente)
+premium (booleano)
+valoraciones (diccionario de Contenido y número entero)
+Métodos:
+puede_ver_contenido() que devuelva True si el suscriptor tiene permiso para ver el contenido actual. El suscriptor puede ver cualquier contenido que no sea premium, y solo puede ver contenido premium si el usuario también es premium
+valorar(contenido, puntuacion) que haga lo siguiente:
+Compruebe si el usuario puede ver el contenido
+Si no puede, lanzar una Exception con un mensaje descriptivo y no continuar con los siguientes pasos
+Compruebe que la valoración está entre 0 y 10
+Si no lo está, lanzar una Exception con un mensaje descriptivo y no continuar con los siguientes pasos
+Añada (o modifique) la valoración al diccionario de valoraciones del suscriptor, y a la lista de valoraciones del contenido
+__str__() que devuelva “Suscriptor @<nombre_usuario>”
+Moderador, que hereda de Cuenta, con los siguientes elementos:
+Atributos:
+nivel_acceso (número entero)
+reportes_resueltos (número entero)
+Métodos:
+cerrar_directo(directo) que haga lo siguiente:
+Compruebe si el objeto pasado como parámetro es de tipo Directo
+Si no lo es, lanzar una Exception con un mensaje descriptivo y no continuar con los siguientes pasos
+Ponga el número de espectadores del directo a 0
+Sume 1 al número de reportes resueltos
+__str__() que devuelva “Moderador @<nombre_usuario> (Nivel <nivel_acceso>)”
+
+En la módulo main:
+Crear 1 contenido de cada tipo (no incluir el tipo Contenido)
+Crear 3 suscriptores
+Crear 1 moderador y cerrar el directo creado en el apartado a
+Imprimir las siguientes estadísticas de los 4 contenidos, utilizando bucles para calcularlas:
+Duración total de los 4 contenidos en total
+Contenido con mejor puntuación media
+Contenido con menor puntuación media
